@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bal Niketan Secondary School — Chandrapur, Nepal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Work+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+    --ink:#0b2f4f; --ink-deep:#081f38; --gold:#d9a441; --gold-soft:#eec87a;
+    --terracotta:#b5533c; --cloud:#f7f4ec; --stone:#e3dbc9;
+    --charcoal:#26241f; --charcoal-soft:#5a564c;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--cloud);color:var(--charcoal);font-family:'Work Sans',sans-serif;line-height:1.7;overflow-x:hidden;}
+h1,h2,h3{font-family:'Fraunces',serif;color:var(--ink);font-weight:600;letter-spacing:-0.01em;}
+.eyebrow{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.18em;text-transform:uppercase;color:var(--terracotta);display:block;margin-bottom:14px;}
+a{color:inherit;}
+
+.paver-strip{height:22px;width:100%;background:radial-gradient(circle at 10px 0, transparent 12px, var(--gold) 12.5px 13px, transparent 13.5px),repeating-linear-gradient(90deg,var(--terracotta) 0 20px,var(--gold) 20px 40px,var(--charcoal-soft) 40px 60px,var(--stone) 60px 80px);background-size:20px 22px, auto;opacity:.92;}
+.paver-strip.animated{animation:driftPattern 26s linear infinite;}
+@keyframes driftPattern{from{background-position:0 0,0 0;}to{background-position:0 0,640px 0;}}
+
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);}
+.reveal.is-visible{opacity:1;transform:translateY(0);}
+.reveal-delay-1.is-visible{transition-delay:.08s;}
+.reveal-delay-2.is-visible{transition-delay:.16s;}
+.reveal-delay-3.is-visible{transition-delay:.24s;}
+
+header{background:rgba(8,31,56,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:14px 6%;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:1000;border-bottom:1px solid rgba(217,164,65,.25);transition:background .3s,border-color .3s;flex-wrap:wrap;gap:10px;}
+header.scrolled{background:rgba(8,31,56,.94);border-bottom:1px solid rgba(217,164,65,.5);}
+.logo{display:flex;align-items:center;gap:14px;}
+.logo-icon{width:46px;height:46px;border-radius:50%;background:var(--gold);color:var(--ink-deep);display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-weight:700;font-size:18px;}
+.logo h1{font-size:18px;color:#fff;font-weight:600;}
+.logo p{font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.12em;color:var(--gold);text-transform:uppercase;margin-top:2px;}
+nav{display:flex;align-items:center;gap:2px;flex-wrap:wrap;}
+nav a{color:#e9e4d6;text-decoration:none;margin-left:4px;padding:7px 12px;font-size:13px;font-weight:500;border-radius:20px;transition:.25s;}
+nav a:hover{background:rgba(217,164,65,.16);color:var(--gold);}
+
+.hero{position:relative;min-height:88vh;background:linear-gradient(180deg,rgba(8,31,56,.25) 0%,rgba(8,31,56,.68) 58%,rgba(8,31,56,.96) 100%),url("assets/school-hero.jpg");background-size:cover;background-attachment:fixed;background-position:center 30%;display:flex;align-items:flex-end;padding:70px 8% 0;isolation:isolate;}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 75% 10%, rgba(217,164,65,.16), transparent 55%);pointer-events:none;}
+.hero-inner{max-width:780px;color:#fff;padding-bottom:44px;position:relative;z-index:2;}
+.hero .eyebrow{color:var(--gold);opacity:0;animation:fadeUp .8s ease forwards;animation-delay:.15s;}
+.hero h2{font-size:clamp(36px,5.2vw,56px);color:#fff;line-height:1.08;margin-bottom:20px;font-weight:600;opacity:0;animation:fadeUp .9s ease forwards;animation-delay:.3s;}
+.hero h2 em{font-style:italic;font-weight:500;color:var(--gold);}
+.hero p{font-size:18px;color:#e3ddcd;max-width:520px;margin-bottom:28px;opacity:0;animation:fadeUp .9s ease forwards;animation-delay:.45s;}
+.btn-row{display:flex;gap:14px;flex-wrap:wrap;opacity:0;animation:fadeUp .9s ease forwards;animation-delay:.6s;margin-bottom:26px;}
+.quick-links{display:flex;gap:10px;flex-wrap:wrap;padding-bottom:56px;opacity:0;animation:fadeUp .9s ease forwards;animation-delay:.72s;}
+.quick-links a{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--gold-soft);border:1px solid rgba(238,200,122,.4);padding:9px 16px;border-radius:20px;transition:.2s;}
+.quick-links a:hover{background:rgba(217,164,65,.14);border-color:var(--gold);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+
+.btn{display:inline-block;padding:15px 30px;border-radius:2px;text-decoration:none;font-weight:600;font-size:14px;letter-spacing:.02em;transition:.25s;border:1.5px solid var(--gold);}
+.btn-solid{background:var(--gold);color:var(--ink-deep);}
+.btn-solid:hover{background:var(--gold-soft);transform:translateY(-2px);box-shadow:0 8px 22px rgba(217,164,65,.35);}
+.btn-outline{background:transparent;color:#fff;}
+.btn-outline:hover{background:rgba(255,255,255,.1);transform:translateY(-2px);}
+
+section{padding:100px 8%;}
+.section-head{max-width:640px;margin:0 auto 50px;text-align:left;}
+.section-head.center{margin:0 auto 56px;text-align:center;}
+.section-head h2{font-size:clamp(28px,3.4vw,42px);}
+
+.about{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center;}
+.about-frame{position:relative;border-radius:2px;overflow:hidden;}
+.about-frame img{width:100%;display:block;transition:transform .6s ease;}
+.about-frame:hover img{transform:scale(1.04);}
+.about-frame::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:repeating-linear-gradient(90deg,var(--terracotta) 0 16px,var(--gold) 16px 32px,var(--charcoal-soft) 32px 48px,var(--stone) 48px 64px);}
+.about-text p{color:var(--charcoal-soft);margin-bottom:14px;}
+
+.principal{background:#fff;border:1px solid var(--stone);padding:32px;margin-top:36px;position:relative;}
+.principal::before{content:"“";font-family:'Fraunces',serif;font-size:64px;color:var(--gold);position:absolute;top:8px;left:20px;line-height:1;}
+.principal blockquote{font-style:italic;font-size:17px;color:var(--charcoal-soft);margin-left:36px;}
+.principal cite{display:block;margin-top:14px;margin-left:36px;font-style:normal;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--terracotta);}
+
+.stats{background:var(--ink-deep);display:grid;grid-template-columns:repeat(4,1fr);text-align:center;padding:60px 8%;gap:20px;position:relative;}
+.stats::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);}
+.stat h2{font-family:'Fraunces',serif;font-size:44px;color:var(--gold);font-weight:600;}
+.stat p{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#cfd8e3;margin-top:6px;}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:2px;background:var(--stone);border:1px solid var(--stone);}
+.card{background:var(--cloud);padding:32px 26px;transition:.3s;position:relative;}
+.card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .35s ease;}
+.card:hover{background:#fffdf7;}
+.card:hover::before{transform:scaleX(1);}
+.card .icon{font-size:28px;margin-bottom:12px;display:inline-block;transition:transform .3s;}
+.card:hover .icon{transform:translateY(-3px) scale(1.08);}
+.card h3{font-size:16.5px;margin-bottom:8px;font-weight:600;}
+.card p{color:var(--charcoal-soft);font-size:14px;}
+
+.bg-alt{background:#eef1f6;}
+.bg-white{background:#fff;}
+
+.chip-row{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 8px;}
+.chip{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.04em;background:var(--ink-deep);color:var(--gold-soft);padding:9px 16px;border-radius:20px;}
+.pill{display:inline-block;background:#fff;border:1px solid var(--stone);color:var(--charcoal);font-size:13.5px;padding:8px 14px;border-radius:20px;margin:4px 6px 0 0;}
+
+.timeline{max-width:900px;margin:0 auto;position:relative;}
+.timeline::before{content:"";position:absolute;left:29px;top:14px;bottom:14px;width:2px;background:linear-gradient(180deg,var(--gold),var(--terracotta));}
+@media(min-width:760px){.timeline::before{left:50%;transform:translateX(-1px);}}
+.tl-row{display:grid;grid-template-columns:60px 1fr;gap:24px;margin-bottom:40px;position:relative;}
+@media(min-width:760px){
+    .tl-row{grid-template-columns:1fr 60px 1fr;}
+    .tl-row:nth-child(even) .tl-card{grid-column:1;text-align:right;}
+    .tl-row:nth-child(odd) .tl-card{grid-column:3;}
+    .tl-row:nth-child(even) .tl-num,.tl-row:nth-child(odd) .tl-num{grid-column:2;}
+}
+.tl-num{width:56px;height:56px;border-radius:50%;background:var(--ink-deep);color:var(--gold);display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-weight:600;font-size:18px;border:2px solid var(--gold);z-index:2;}
+.tl-card{background:#fff;padding:22px 26px;border:1px solid var(--stone);}
+.tl-card h3{font-size:17px;margin-bottom:6px;}
+.tl-card p{color:var(--charcoal-soft);font-size:14px;}
+
+.doc-list{max-width:640px;margin:0 auto;background:#fff;border:1px solid var(--stone);padding:30px 34px;}
+.doc-list li{color:var(--charcoal-soft);margin-bottom:10px;list-style:none;position:relative;padding-left:22px;}
+.doc-list li::before{content:"—";position:absolute;left:0;color:var(--terracotta);}
+
+.fee-note{max-width:640px;margin:26px auto 0;background:var(--ink-deep);color:#e9e4d6;padding:20px 26px;border-left:4px solid var(--gold);font-size:14.5px;}
+
+.notice-list{max-width:820px;margin:0 auto;}
+.notice{background:#fff;border-left:4px solid var(--terracotta);padding:20px 24px;margin-bottom:14px;display:flex;gap:16px;align-items:flex-start;transition:.25s;}
+.notice:hover{border-left-color:var(--gold);transform:translateX(4px);}
+.notice .tag{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--terracotta);white-space:nowrap;padding-top:3px;}
+.notice p{color:var(--charcoal-soft);}
+.notice b{color:var(--ink);}
+
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:170px;gap:10px;}
+.gallery-grid .g-large{grid-column:span 2;grid-row:span 2;background:url("assets/school-hero.jpg") center 25%/cover;}
+.gallery-tile{position:relative;overflow:hidden;display:flex;align-items:flex-end;background:var(--ink-deep);}
+.gallery-tile.pattern{background:repeating-linear-gradient(135deg,var(--terracotta) 0 14px,var(--gold) 14px 28px,var(--charcoal-soft) 28px 42px,var(--stone) 42px 56px);}
+.gallery-tile span{position:relative;z-index:2;color:#fff;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;background:rgba(8,31,56,.55);padding:8px 12px;margin:10px;border-radius:14px;}
+@media(max-width:760px){.gallery-grid{grid-template-columns:repeat(2,1fr);}.gallery-grid .g-large{grid-column:span 2;grid-row:span 1;min-height:220px;}}
+
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:40px;max-width:1100px;margin:0 auto;}
+.contact-box{background:#fff;padding:38px;border:1px solid var(--stone);transition:.3s;}
+.contact-box:hover{box-shadow:0 14px 40px rgba(11,47,79,.08);}
+.contact-box h3{font-size:19px;margin-bottom:18px;}
+.contact-box p{margin:14px 0;color:var(--charcoal-soft);}
+.contact-box p b{color:var(--ink);}
+.map-frame{margin-top:20px;border:1px solid var(--stone);overflow:hidden;height:220px;}
+.map-frame iframe{width:100%;height:100%;border:0;filter:grayscale(.15);}
+
+form input,form select,form textarea{width:100%;padding:13px 14px;margin-bottom:14px;border:1px solid var(--stone);background:var(--cloud);border-radius:2px;font-family:'Work Sans',sans-serif;font-size:14px;transition:border-color .2s;}
+form input:focus,form select:focus,form textarea:focus{outline:none;border-color:var(--gold);}
+form textarea{height:100px;resize:vertical;}
+
+footer{background:var(--ink-deep);color:#e9e4d6;text-align:center;padding:48px 20px 30px;}
+footer h2{color:#fff;font-size:21px;}
+footer p{color:#b9c2cf;font-size:13px;margin-top:6px;}
+.social{margin:20px 0;}
+.social a{color:#e9e4d6;margin:0 10px;text-decoration:none;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid transparent;transition:.2s;}
+.social a:hover{border-bottom:1px solid var(--gold);color:var(--gold);}
+.fine{font-size:12px;color:#7d8a97;margin-top:16px;}
+
+@media(max-width:900px){
+    .about,.contact{grid-template-columns:1fr;}
+    .stats{grid-template-columns:repeat(2,1fr);}
+    .hero{background-attachment:scroll;}
+}
+@media(max-width:760px){
+    header{flex-direction:column;}
+    .hero{padding:50px 6% 0;min-height:78vh;}
+    section{padding:60px 6%;}
+}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}.reveal{opacity:1;transform:none;}}
+</style>
+</head>
+<body>
+
+<header id="site-header">
+<div class="logo">
+<div class="logo-icon">BN</div>
+<div><h1>Bal Niketan Secondary School</h1><p>Chandrapur, Nepal · Knowledge · Character · Excellence</p></div>
+</div>
+<nav>
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#academics">Academics</a>
+<a href="#facilities">Facilities</a>
+<a href="#hostel">Hostel</a>
+<a href="#admission">Admission</a>
+<a href="#student-life">Student Life</a>
+<a href="#notices">Notices</a>
+<a href="#gallery">Gallery</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+
+<!-- 1. HOME -->
+<section class="hero" id="home">
+<div class="hero-inner">
+<span class="eyebrow">Chandrapur, Nepal</span>
+<h2>Every morning, this courtyard <em>fills with</em> a thousand futures.</h2>
+<p>Bal Niketan Secondary School blends academic rigor, discipline and creativity in a campus built for students to grow — in the classroom, on the field, and beyond.</p>
+<div class="btn-row">
+<a href="#admission" class="btn btn-solid">Apply for Admission</a>
+<a href="#contact" class="btn btn-outline">Contact Us</a>
+</div>
+<div class="quick-links">
+<a href="#admission">Admission</a>
+<a href="#notices">Notice Board</a>
+<a href="#academics">Results &amp; Academics</a>
+<a href="#contact">Contact</a>
+</div>
+</div>
+</section>
+<div class="paver-strip animated"></div>
+
+<!-- 2. ABOUT US -->
+<section id="about">
+<div class="section-head reveal">
+<span class="eyebrow">About us</span>
+<h2>A campus built for the whole student</h2>
+</div>
+<div class="about reveal">
+<div class="about-frame">
+<img src="assets/school-hero.jpg" alt="Students gathered on the school courtyard in Chandrapur">
+</div>
+<div class="about-text">
+<p><b>Our history —</b> Bal Niketan Secondary School has grown, year on year, into one of the trusted schools serving Chandrapur and the surrounding community.</p>
+<p><b>Vision —</b> To be a school where every child discovers what they're capable of.</p>
+<p><b>Mission —</b> To deliver quality, values-based education in a safe and inspiring environment, from Nursery through Grade 12.</p>
+</div>
+</div>
+<div class="principal reveal">
+<blockquote>Every child carries a unique talent — our work is simply to help it find its shape. Our doors are open to every family in Chandrapur who shares that belief.</blockquote>
+<cite>Principal's Message · Bal Niketan Secondary School</cite>
+</div>
+</section>
+
+<!-- STATS / ACHIEVEMENTS -->
+<div class="stats reveal">
+<div class="stat"><h2>25+</h2><p>Years of Service</p></div>
+<div class="stat"><h2>1000+</h2><p>Students</p></div>
+<div class="stat"><h2>50+</h2><p>Teachers & Staff</p></div>
+<div class="stat"><h2>100%</h2><p>Commitment to Education</p></div>
+</div>
+
+<!-- 3. ACADEMICS -->
+<section id="academics" class="bg-alt">
+<div class="section-head center reveal">
+<span class="eyebrow">Academics</span>
+<h2>Nursery Through Grade 12</h2>
+</div>
+<div class="reveal" style="max-width:820px;margin:0 auto;">
+<p style="color:var(--charcoal-soft);text-align:center;margin-bottom:6px;">Grade levels offered</p>
+<div class="chip-row" style="justify-content:center;">
+<span class="chip">Nursery</span>
+<span class="chip">LKG</span>
+<span class="chip">UKG</span>
+<span class="chip">Grade 1–3</span>
+<span class="chip">Grade 4–5</span>
+<span class="chip">Grade 6–8</span>
+<span class="chip">Grade 9–10</span>
+<span class="chip">Grade 11</span>
+<span class="chip">Grade 12</span>
+</div>
+<p style="color:var(--charcoal-soft);text-align:center;margin:30px 0 6px;">Core subjects</p>
+<div style="text-align:center;">
+<span class="pill">English</span>
+<span class="pill">Nepali</span>
+<span class="pill">Mathematics</span>
+<span class="pill">Science</span>
+<span class="pill">Social Studies</span>
+<span class="pill">Computer Science</span>
+<span class="pill">Health & Physical Education</span>
+<span class="pill">Moral Education</span>
+<span class="pill">Art & Craft</span>
+<span class="pill">Optional Mathematics</span>
+</div>
+<p style="color:var(--charcoal-soft);text-align:center;margin:30px 0 6px;">Grade 11–12 streams</p>
+<div class="chip-row" style="justify-content:center;">
+<span class="chip">Management</span>
+<span class="chip">Humanities</span>
+</div>
+</div>
+<div class="cards reveal" style="margin-top:44px;">
+<div class="card"><div class="icon">🧩</div><h3>Activity-Based Learning</h3><p>Concepts introduced through hands-on activity, not rote memorisation.</p></div>
+<div class="card"><div class="icon">👥</div><h3>Small Group Instruction</h3><p>Smaller groups so teachers can track individual progress closely.</p></div>
+<div class="card"><div class="icon">📊</div><h3>Regular Assessment</h3><p>Ongoing assessment rather than a single high-stakes test.</p></div>
+<div class="card"><div class="icon">💬</div><h3>Open Classroom Discussion</h3><p>Students encouraged to ask, question and discuss ideas openly.</p></div>
+</div>
+<p style="text-align:center;color:var(--charcoal-soft);max-width:640px;margin:30px auto 0;">
+<b>Examination system —</b> Students are assessed through regular unit tests, terminal examinations and a final annual examination, alongside continuous classroom evaluation.
+</p>
+</section>
+
+<!-- 4. FACILITIES -->
+<section id="facilities">
+<div class="section-head center reveal">
+<span class="eyebrow">On campus</span>
+<h2>Our Facilities</h2>
+</div>
+<div class="cards reveal">
+<div class="card"><div class="icon">🏫</div><h3>Modern Classrooms</h3><p>Bright, well-ventilated classrooms built for focused learning.</p></div>
+<div class="card"><div class="icon">💻</div><h3>Computer Lab</h3><p>Modern computer facilities for digital literacy and practical skills.</p></div>
+<div class="card"><div class="icon">🔬</div><h3>Science Lab</h3><p>Well-equipped labs for practical experiments and discovery.</p></div>
+<div class="card"><div class="icon">📚</div><h3>Library</h3><p>A rich collection of books and learning resources for every grade.</p></div>
+<div class="card"><div class="icon">🏠</div><h3>Hostel</h3><p>Safe residential facility for out-of-town students.</p></div>
+<div class="card"><div class="icon">⚽</div><h3>Sports Ground</h3><p>Space for football, volleyball, basketball, cricket and athletics.</p></div>
+<div class="card"><div class="icon">🚌</div><h3>Transportation</h3><p>Safe and reliable transport across Chandrapur and nearby areas.</p></div>
+<div class="card"><div class="icon">🍽️</div><h3>Cafeteria</h3><p>Clean, hygienic food facilities for students and staff.</p></div>
+<div class="card"><div class="icon">🩺</div><h3>First Aid / Health Care</h3><p>On-site first-aid support and medical assistance when required.</p></div>
+<div class="card"><div class="icon">🔒</div><h3>Security / CCTV</h3><p>A secure campus monitored around the clock.</p></div>
+</div>
+</section>
+
+<!-- 5. HOSTEL -->
+<section id="hostel" class="bg-white">
+<div class="about reveal">
+<div class="about-frame">
+<img src="assets/school-hero.jpg" alt="School building housing hostel students in Chandrapur">
+</div>
+<div class="about-text">
+<span class="eyebrow">Boarding life</span>
+<h2>A home away from home</h2>
+<p>Separate, supervised accommodation for boarding students, with a dining hall, dedicated study room and warden supervision — a safe environment for students living away from their families.</p>
+<a href="#contact" class="btn btn-solid" style="border-color:var(--gold);">Hostel Admission Enquiry</a>
+</div>
+</div>
+<div class="cards reveal" style="margin-top:44px;">
+<div class="card"><div class="icon">🛏️</div><h3>Separate Accommodation</h3><p>Separate, supervised residential blocks for boarding students.</p></div>
+<div class="card"><div class="icon">🍛</div><h3>Dining Hall</h3><p>A shared dining hall serving nutritious daily meals.</p></div>
+<div class="card"><div class="icon">📚</div><h3>Study Room</h3><p>Quiet, dedicated space for homework and revision.</p></div>
+<div class="card"><div class="icon">👨‍🏫</div><h3>Warden Supervision</h3><p>Dedicated wardens on-site for round-the-clock supervision.</p></div>
+<div class="card"><div class="icon">🔒</div><h3>Safe Environment</h3><p>A secure, disciplined home away from home.</p></div>
+<div class="card"><div class="icon">🚿</div><h3>Clean Washrooms</h3><p>Well-maintained, hygienic washroom facilities.</p></div>
+</div>
+</section>
+
+<!-- 6. ADMISSION -->
+<section id="admission" class="bg-alt">
+<div class="section-head center reveal">
+<span class="eyebrow">Join us</span>
+<h2>Admission Process</h2>
+</div>
+<div class="timeline reveal">
+<div class="tl-row reveal"><div class="tl-num">01</div><div class="tl-card"><h3>Inquiry</h3><p>Visit the school office or call to check seat availability for the desired grade.</p></div></div>
+<div class="tl-row reveal reveal-delay-1"><div class="tl-num">02</div><div class="tl-card"><h3>Document Submission</h3><p>Submit the completed form along with the required documents.</p></div></div>
+<div class="tl-row reveal reveal-delay-2"><div class="tl-num">03</div><div class="tl-card"><h3>Interaction / Entrance</h3><p>A short interaction (and a basic entrance check for higher grades).</p></div></div>
+<div class="tl-row reveal reveal-delay-3"><div class="tl-num">04</div><div class="tl-card"><h3>Fee Payment</h3><p>Complete the admission fee payment at the school office.</p></div></div>
+<div class="tl-row reveal reveal-delay-3"><div class="tl-num">05</div><div class="tl-card"><h3>Confirmation</h3><p>Receive confirmation and orientation details for the new session.</p></div></div>
+</div>
+
+<div class="reveal" style="max-width:640px;margin:50px auto 0;">
+<h3 style="text-align:center;margin-bottom:16px;">Required Documents</h3>
+<ul class="doc-list">
+<li>Filled admission form</li>
+<li>Birth certificate (original + photocopy)</li>
+<li>Transfer certificate from previous school (if applicable)</li>
+<li>Previous grade's report card / mark sheet</li>
+<li>Recent passport-size photographs</li>
+<li>Copy of parent/guardian citizenship or ID</li>
+</ul>
+<div class="fee-note">Fee structure varies by grade and hostel requirements — please contact the school office for the current fee schedule.</div>
+</div>
+
+<div class="reveal" style="max-width:640px;margin:56px auto 0;background:#fff;border:1px solid var(--stone);padding:34px;">
+<h3 style="margin-bottom:18px;">Online Admission Enquiry Form</h3>
+<form onsubmit="sendMessage(event)">
+<input type="text" placeholder="Student's Full Name" required>
+<select required>
+<option value="" disabled selected>Grade Applying For</option>
+<option>Nursery</option><option>LKG</option><option>UKG</option><option>Grade 1–3</option><option>Grade 4–5</option><option>Grade 6–8</option><option>Grade 9–10</option><option>Grade 11</option><option>Grade 12</option>
+</select>
+<input type="text" placeholder="Parent / Guardian Name" required>
+<input type="tel" placeholder="Phone Number" required>
+<input type="email" placeholder="Email Address" required>
+<textarea placeholder="Any additional notes"></textarea>
+<button class="btn btn-solid" style="border-color:var(--gold);color:var(--ink-deep);" type="submit">Submit Enquiry</button>
+</form>
+</div>
+</section>
+
+<!-- 7. STUDENT LIFE -->
+<section id="student-life">
+<div class="section-head center reveal">
+<span class="eyebrow">Beyond the classroom</span>
+<h2>Student Life</h2>
+</div>
+<div class="cards reveal">
+<div class="card"><div class="icon">⚽</div><h3>Sports</h3><p>Inter-house and inter-school tournaments across the year.</p></div>
+<div class="card"><div class="icon">🎭</div><h3>Clubs</h3><p>Debate, science, eco and literary clubs run by students.</p></div>
+<div class="card"><div class="icon">🎉</div><h3>Cultural Programs</h3><p>Annual cultural day celebrating music, dance and drama.</p></div>
+<div class="card"><div class="icon">🚌</div><h3>Educational Tours</h3><p>Field visits and educational tours tied to the curriculum.</p></div>
+<div class="card"><div class="icon">🏆</div><h3>Competitions</h3><p>Inter-school quiz, art and sports competitions.</p></div>
+</div>
+</section>
+
+<!-- 8. NOTICE BOARD -->
+<section id="notices" class="bg-alt">
+<div class="section-head center reveal">
+<span class="eyebrow">Stay informed</span>
+<h2>Notice Board</h2>
+</div>
+<div class="notice-list reveal">
+<div class="notice"><span class="tag">Admission</span><p><b>Admission Open —</b> Admissions are now open for the new academic session.</p></div>
+<div class="notice"><span class="tag">Meeting</span><p><b>Parent–Teacher Meeting —</b> Parents are requested to attend the upcoming meeting.</p></div>
+<div class="notice"><span class="tag">Sports</span><p><b>Sports Week —</b> Annual sports activities will be conducted soon.</p></div>
+<div class="notice"><span class="tag">Exam</span><p><b>Terminal Exam Routine —</b> The terminal examination routine has been published at the notice board.</p></div>
+<div class="notice"><span class="tag">Holiday</span><p><b>Holiday Notice —</b> The school will remain closed for the upcoming public holiday.</p></div>
+</div>
+</section>
+
+<!-- 9. GALLERY -->
+<section id="gallery">
+<div class="section-head center reveal">
+<span class="eyebrow">A look inside</span>
+<h2>Gallery</h2>
+</div>
+<div class="gallery-grid reveal">
+<div class="g-large"></div>
+<div class="gallery-tile pattern"><span>Sports Day — photos coming soon</span></div>
+<div class="gallery-tile pattern"><span>Hostel — photos coming soon</span></div>
+<div class="gallery-tile pattern"><span>Science Lab — photos coming soon</span></div>
+<div class="gallery-tile pattern"><span>Cultural Events — photos coming soon</span></div>
+</div>
+</section>
+<div class="paver-strip"></div>
+
+<!-- 10. CONTACT -->
+<section id="contact">
+<div class="section-head center reveal">
+<span class="eyebrow">Reach out</span>
+<h2>Contact Us</h2>
+</div>
+<div class="contact reveal">
+<div class="contact-box">
+<h3>Get In Touch</h3>
+<p>📍 <b>Address:</b> Bal Niketan Secondary School, Chandrapur, Nepal</p>
+<p>📞 <b>Phone:</b> +977-XXXXXXXXXX</p>
+<p>✉️ <b>Email:</b> info@balniketanschool.edu.np</p>
+<p>🕘 <b>Office Hours:</b> Sunday – Friday, 9:00 AM – 4:00 PM</p>
+<div class="map-frame">
+<iframe src="https://www.google.com/maps?q=Chandrapur,+Nepal&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map location of Chandrapur, Nepal"></iframe>
+</div>
+</div>
+<div class="contact-box">
+<h3>Send Us a Message</h3>
+<form onsubmit="sendMessage(event)">
+<input type="text" placeholder="Your Name" required>
+<input type="email" placeholder="Your Email" required>
+<input type="text" placeholder="Subject" required>
+<textarea placeholder="Your Message" required></textarea>
+<button class="btn btn-solid" style="border-color:var(--gold);color:var(--ink-deep);" type="submit">Send Message</button>
+</form>
+</div>
+</div>
+</section>
+
+<footer>
+<h2>Bal Niketan Secondary School</h2>
+<p>Chandrapur, Nepal · Knowledge · Character · Excellence</p>
+<div class="social">
+<a href="#">Facebook</a>
+<a href="#">YouTube</a>
+<a href="#">Instagram</a>
+</div>
+<p class="fine">© 2026 Bal Niketan Secondary School. All Rights Reserved.</p>
+</footer>
+
+<script>
+function sendMessage(event){
+    event.preventDefault();
+    alert("Thank you! Your submission has been received.");
+}
+const header = document.getElementById('site-header');
+window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 40);
+}, {passive:true});
+const revealEls = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if(entry.isIntersecting){
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+        }
+    });
+}, {threshold:0.12, rootMargin:'0px 0px -60px 0px'});
+revealEls.forEach(el => io.observe(el));
+</script>
+</body>
+</html>
